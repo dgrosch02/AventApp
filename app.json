@@ -1,0 +1,101 @@
+{
+  "expo": {
+    "scheme": "avent",
+    "name": "Avent",
+    "slug": "Avent",
+    "version": "1.4.5",
+    "orientation": "portrait",
+    "projectNameForProxy": "@buzzzevents/Avent",
+    "icon": "./assets/finalIcons/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#FFDA48"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "notification": {
+      "icon": "./assets/notificationsIcon.png",
+      "color": "#FFDA48"
+    },
+    "ios": {
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app uses your location to find avents closes to you.",
+        "NSLocationAlwaysUsageDescription": "This app uses your location to find avents closes to you.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "This app uses your location to find avents closes to you.",
+        "NSCalendarsFullAccessUsageDescription": "This app uses your calendar to help organize your events.",
+        "NSCalendarsUsageDescription": "This app wants access to your calendar to add an event."
+      },
+      "config": {
+        "googleMapsApiKey": "***REMOVED***",
+        "usesNonExemptEncryption": false,
+        "googleSignIn": {
+          "webClientId": "***REMOVED***"
+        }
+      },
+      "supportsTablet": true,
+      "bundleIdentifier": "com.buzzzevents.Avent",
+      "entitlements": {
+        "com.apple.developer.applesignin": ["Default"]
+      },
+      "usesAppleSignIn": true,
+      "googleServicesFile": "./GoogleService-Info.plist"
+    },
+    "android": {
+      "package": "com.buzzzevents.Avent",
+      "versionCode": 42,
+      "config": {
+        "googleMaps": {
+          "apiKey": "***REMOVED***"
+        }
+      },
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/finalIcons/adaptive-icon.png",
+        "backgroundColor": "#FFC14A"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "***REMOVED***"
+      }
+    },
+    "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "compileSdkVersion": 33,
+            "targetSdkVersion": 33,
+            "buildToolsVersion": "33.0.0"
+          },
+          "ios": {
+            "deploymentTarget": "13.0"
+          }
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow Avent to use your location to populate the map with avents in your area"
+        }
+      ],
+      "expo-apple-authentication",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "***REMOVED***"
+        }
+      ]
+    ],
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/***REMOVED***"
+    }
+  }
+}

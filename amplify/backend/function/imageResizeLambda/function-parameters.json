@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "storage": {
+      "buzzz4fe20cf2": [
+        "create",
+        "read",
+        "update"
+      ]
+    }
+  },
+  "lambdaLayers": []
+}

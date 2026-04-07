@@ -1,0 +1,253 @@
+{
+  "analytics": {},
+  "api": {
+    "aventapi": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "aventREST"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    },
+    "imageResizeApi": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "imageResizeLambda"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    },
+    "notificationApi": {
+      "dependsOn": [
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "sendNotifications"
+        },
+        {
+          "attributes": [
+            "Name",
+            "Arn"
+          ],
+          "category": "function",
+          "resourceName": "aventc91f1c4a"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "API Gateway"
+    }
+  },
+  "auth": {
+    "buzzz": {
+      "customAuth": false,
+      "dependsOn": [],
+      "frontendAuthConfig": {
+        "mfaConfiguration": "OFF",
+        "mfaTypes": [
+          "SMS"
+        ],
+        "passwordProtectionSettings": {
+          "passwordPolicyCharacters": [
+            "REQUIRES_LOWERCASE"
+          ],
+          "passwordPolicyMinLength": 6
+        },
+        "signupAttributes": [
+          "NAME"
+        ],
+        "socialProviders": [
+          "APPLE"
+        ],
+        "usernameAttributes": [
+          "EMAIL"
+        ],
+        "verificationMechanisms": [
+          "EMAIL"
+        ]
+      },
+      "providerPlugin": "awscloudformation",
+      "service": "Cognito"
+    }
+  },
+  "function": {
+    "aventREST": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "aventc91f1c4a": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "buzzzAuthPostConfirmation": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "imageResizeLambda": {
+      "build": true,
+      "dependsOn": [
+        {
+          "attributes": [
+            "BucketName"
+          ],
+          "category": "storage",
+          "resourceName": "buzzz4fe20cf2"
+        }
+      ],
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    },
+    "sendNotifications": {
+      "build": true,
+      "providerPlugin": "awscloudformation",
+      "service": "Lambda"
+    }
+  },
+  "parameters": {
+    "AMPLIFY_auth_buzzz_OpenSearchInstanceType": {
+      "usedBy": [
+        {
+          "category": "auth",
+          "resourceName": "buzzz"
+        }
+      ]
+    },
+    "AMPLIFY_function_aventREST_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "aventREST"
+        }
+      ]
+    },
+    "AMPLIFY_function_aventREST_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "aventREST"
+        }
+      ]
+    },
+    "AMPLIFY_function_aventc91f1c4a_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "aventc91f1c4a"
+        }
+      ]
+    },
+    "AMPLIFY_function_aventc91f1c4a_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "aventc91f1c4a"
+        }
+      ]
+    },
+    "AMPLIFY_function_buzzzAuthPostConfirmation_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "buzzzAuthPostConfirmation"
+        }
+      ]
+    },
+    "AMPLIFY_function_buzzzAuthPostConfirmation_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "buzzzAuthPostConfirmation"
+        }
+      ]
+    },
+    "AMPLIFY_function_imageResizeLambda_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "imageResizeLambda"
+        }
+      ]
+    },
+    "AMPLIFY_function_imageResizeLambda_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "imageResizeLambda"
+        }
+      ]
+    },
+    "AMPLIFY_function_sendNotifications_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "sendNotifications"
+        }
+      ]
+    },
+    "AMPLIFY_function_sendNotifications_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "sendNotifications"
+        }
+      ]
+    },
+    "AMPLIFY_function_updateItemCount_deploymentBucketName": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "updateItemCount"
+        }
+      ]
+    },
+    "AMPLIFY_function_updateItemCount_s3Key": {
+      "usedBy": [
+        {
+          "category": "function",
+          "resourceName": "updateItemCount"
+        }
+      ]
+    },
+    "AMPLIFY_storage_buzzz4fe20cf2_bucketName": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "buzzz4fe20cf2"
+        }
+      ]
+    },
+    "AMPLIFY_storage_buzzz4fe20cf2_region": {
+      "usedBy": [
+        {
+          "category": "storage",
+          "resourceName": "buzzz4fe20cf2"
+        }
+      ]
+    }
+  },
+  "storage": {
+    "buzzz4fe20cf2": {
+      "service": "S3",
+      "serviceType": "imported",
+      "providerPlugin": "awscloudformation",
+      "dependsOn": []
+    }
+  }
+}

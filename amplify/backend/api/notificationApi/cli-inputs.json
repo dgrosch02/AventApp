@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "paths": {
+    "/notifications": {
+      "name": "/notifications",
+      "lambdaFunction": "sendNotifications",
+      "permissions": {
+        "setting": "open"
+      }
+    },
+    "/users": {
+      "name": "/users",
+      "lambdaFunction": "aventc91f1c4a",
+      "permissions": {
+        "setting": "open"
+      }
+    }
+  }
+}

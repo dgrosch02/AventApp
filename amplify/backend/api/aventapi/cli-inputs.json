@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "paths": {
+    "/aventapi": {
+      "name": "/aventapi",
+      "lambdaFunction": "aventREST",
+      "permissions": {
+        "setting": "open"
+      }
+    }
+  }
+}
